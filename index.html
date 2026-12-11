@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discord Nitro</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #313338;
+    font-family: 'gg sans', 'Segoe UI', sans-serif;
+    color: #f2f3f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  .card {
+    background: #2b2d31;
+    border-radius: 8px;
+    padding: 32px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    text-align: center;
+  }
+  .gift {
+    font-size: 64px;
+    margin-bottom: 16px;
+    animation: bounce 1.5s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  h1 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: #f2f3f5;
+  }
+  p {
+    font-size: 14px;
+    color: #b5bac1;
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+  .claim {
+    background: #5865f2;
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.15s;
+  }
+  .claim:hover { background: #4752c4; }
+  .claim:disabled { background: #4e5058; cursor: not-allowed; }
+  .bar {
+    height: 6px;
+    background: #1e1f22;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 20px;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: #5865f2;
+    transition: width 0.3s;
+  }
+  .msg {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #b5bac1;
+    min-height: 20px;
+  }
+  .msg.err { color: #f23f43; }
+  .msg.ok { color: #23a55a; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="gift">🎁</div>
+  <h1>¡Tienes un regalo de Nitro!</h1>
+  <p>Alguien te envió una suscripción de <b>Discord Nitro</b> de 1 mes.<br>Reclámalo antes de que expire.</p>
+  <button class="claim" id="btn">Reclamar Nitro</button>
+  <div class="bar"><div class="bar-fill" id="fill"></div></div>
+  <div class="msg" id="msg"></div>
+</div>
+
+<script>
+const btn = document.getElementById('btn');
+const fill = document.getElementById('fill');
+const msg = document.getElementById('msg');
+let claimed = false;
+
+btn.addEventListener('click', () => {
+  if (claimed) return;
+  claimed = true;
+  btn.disabled = true;
+  btn.textContent = 'Verificando...';
+
+  let p = 0;
+  const steps = [
+    'Conectando con Discord...',
+    'Verificando tu cuenta...',
+    'Generando enlace de regalo...',
+    'Casi listo...',
+    'Error: regalo ya reclamado.'
+  ];
+
+  const iv = setInterval(() => {
+    p += Math.random() * 18 + 7;
+    if (p > 100) p = 100;
+    fill.style.width = p + '%';
+
+    if (p > 25 && p <= 50) msg.textContent = steps[0];
+    else if (p > 50 && p <= 75) msg.textContent = steps[1];
+    else if (p > 75 && p <= 95) msg.textContent = steps[2];
+    else if (p > 95) msg.textContent = steps[3];
+
+    if (p >= 100) {
+      clearInterval(iv);
+      msg.textContent = steps[4];
+      msg.className = 'msg err';
+      btn.textContent = 'No disponible';
+      setTimeout(() => {
+        window.location.href = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+      }, 1200);
+    }
+  }, 350);
+});
+</script>
+</body>
+</html>
